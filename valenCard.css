@@ -1,0 +1,414 @@
+/* ========================================
+   BASIC RESET & BODY STYLING
+   ======================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cal+Sans&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Outfit", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ffeef8 0%, #ffe4f3 100%);
+    color: #4a4a4a;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ========================================
+   FLOATING HEARTS BACKGROUND
+   ======================================== */
+
+.heartContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff69b4;
+    opacity: 0.3;
+    transform: rotate(-45deg);
+    animation: float 15s infinite ease-in-out;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff69b4;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 10px;
+}
+
+.heart:nth-child(1) { 
+    left: 10%; 
+    bottom: -50px;
+    animation: float 12s infinite ease-in;
+    animation-delay: 0s; 
+}
+
+.heart:nth-child(2) { 
+    left: 30%; 
+    bottom: -50px;
+    animation: float 15s infinite ease-in;
+    animation-delay: 2s; 
+
+}
+
+.heart:nth-child(3) { 
+    left: 50%; 
+    bottom: -50px;
+    animation: float 18s infinite ease-in;
+    animation-delay: 4s; 
+
+}
+
+.heart:nth-child(4) { 
+    left: 70%; 
+    bottom: -50px;
+    animation: float 13s infinite ease-in;
+    animation-delay: 6s; 
+
+}
+
+.heart:nth-child(5) { 
+    left: 90%; 
+    bottom: -50px;
+    animation: float 16s infinite ease-in;
+    animation-delay: 8s; 
+
+}
+
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(-45deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.4;
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(315deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    color: #d63384;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.typewrite {
+    display: inline-block;
+    border-right: 3px solid #d63384;
+    padding-right: 5px;
+    animation: blink 0.75s step-end infinite;
+}
+
+@keyframes blink{
+    50% {
+        border-color: transparent;
+    }
+}
+
+.sub {
+    font-size: 1.5rem;
+    color: #8b4789;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+.scrollIndi {
+   position: absolute;
+    bottom: 30px;
+    font-size: 1.2rem;
+    color: #d63384;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-20px);
+    }
+    60% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ========================================
+   PHOTO GRID
+   ======================================== */
+
+.photoGrid {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 40px 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+/* ========================================
+   FLIP CARD STRUCTURE
+   ======================================== */
+
+.flipCard {
+    background-color: transparent;
+    width: 100%;
+    height: 400px;
+    perspective: 1000px;
+    cursor: pointer;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.44);
+    transition: transform 0.3s ease, box-shadow 0.2s ease;
+}
+
+.flipCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 12px rgba(0, 0, 0, 0.45);
+}
+
+.flipCardInner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+/* Flip when clicked */
+.flipCard.flipped .flipCardInner {
+    transform: rotateY(180deg);
+}
+
+/* ========================================
+   CARD FRONT & BACK (BOTH SIDES)
+   ======================================== */
+
+.flipFront,
+.flipBack {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(214, 51, 132, 0.2);
+}
+
+/* ========================================
+   FRONT SIDE STYLING
+   ======================================== */
+
+.flipFront {
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.flipFront img {
+    width: 100%;
+    height: 280px;
+    object-fit:cover;
+    border-radius: 15px 15px 0 0;
+}
+
+.cardDate {
+    background: rgba(214, 51, 132, 0.9);
+    color: white;
+    padding: 8px 15px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cardTitle {
+    background: white;
+    padding: 15px;
+    font-size: 1.1rem;
+    color: #d63384;
+    font-weight: bold;
+    border-radius: 0 0 15px 15px;
+}
+
+/* ========================================
+   BACK SIDE STYLING
+   ======================================== */
+
+.flipBack {
+    background: linear-gradient(135deg, #ff69b4, #d63384);
+    color: white;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.flipBack h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.flipBack p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* ========================================
+   FINAL MESSAGE SECTION
+   ======================================== */
+
+.message {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.messageBox {
+    background: white;
+    padding: 60px;
+    border-radius: 30px;
+    max-width: 700px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(214, 51, 132, 0.3);
+}
+
+.messageBox h2 {
+    font-size: 2.5rem;
+    color: #d63384;
+    margin-bottom: 30px;
+}
+
+.messageBox p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.signature {
+    font-size: 1.5rem;
+    color: #d63384;
+    font-style: italic;
+    margin-top: 40px;
+}
+
+.heartsBurst {
+    font-size: 2rem;
+    margin-top: 30px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff69b4;
+    opacity: 50%;
+}
+
+/* ========================================
+   RESPONSIVE (MOBILE)
+   ======================================== */
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .sub {
+        font-size: 1.2rem;
+    }
+
+    .photoGrid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 20px;
+    }
+
+    .flipCard {
+        height: 350px;
+    }
+
+    .flipFront img {
+        height: 230px;
+    }
+
+    .messageBox {
+        padding: 40px 30px;
+    }
+
+    .messageBox h2 {
+        font-size: 2rem;
+    }
+
+    .messageBox p {
+        font-size: 1.1rem;
+    }
+}
